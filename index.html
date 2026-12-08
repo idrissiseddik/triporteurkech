@@ -1,0 +1,3095 @@
+﻿<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Triporteur Kéch - Transport & Livraison Marrakech</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <!-- SweetAlert2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --kech-terracotta: #C84B31;
+      --kech-terracotta-dark: #A63720;
+      --kech-ochre: #EC9B3B;
+      --kech-sand: #FBF6F0;
+      --kech-dark: #1E1B18;
+      --kech-green: #198754;
+      --header-height: 66px;
+      --footer-height: 70px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background-color: var(--kech-sand);
+      color: var(--kech-dark);
+      margin: 0;
+      padding-top: calc(var(--header-height) + 12px);
+      padding-bottom: calc(var(--footer-height) + 28px);
+      overflow-x: hidden;
+    }
+
+    /* Fixed Header */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background: linear-gradient(135deg, var(--kech-terracotta), var(--kech-terracotta-dark));
+      color: #fff;
+      z-index: 1030;
+      box-shadow: 0 3px 14px rgba(200, 75, 49, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #FFE4B5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      opacity: 0.9;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .city-pill {
+      background: rgba(0, 0, 0, 0.22);
+      padding: 5px 11px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Fixed Bottom Navigation */
+    .app-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--footer-height);
+      background: #ffffff;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      z-index: 1030;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 4px 6px;
+    }
+
+    .nav-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #6c757d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+      min-width: 0;
+    }
+
+    .nav-tab-btn i {
+      font-size: 1.12rem;
+    }
+
+    .nav-tab-btn span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .nav-tab-btn.active {
+      color: var(--kech-terracotta);
+      background: rgba(200, 75, 49, 0.09);
+    }
+
+    .nav-tab-btn.admin-unlocked {
+      color: var(--kech-green);
+      background: rgba(25, 135, 84, 0.1);
+    }
+
+    /* Search & Location Card */
+    .hero-search-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(30, 27, 24, 0.06);
+      border: 1px solid rgba(200, 75, 49, 0.12);
+      margin-bottom: 14px;
+    }
+
+    .form-control-custom {
+      border-radius: 12px;
+      border: 1.5px solid #e5dfd7;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background-color: #fcfaf7;
+      color: var(--kech-dark);
+    }
+
+    .form-control-custom:focus {
+      border-color: var(--kech-terracotta);
+      box-shadow: 0 0 0 3px rgba(200, 75, 49, 0.15);
+      background-color: #fff;
+      outline: none;
+    }
+
+    /* Password Toggle Wrapper */
+    .password-input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-input-group .form-control-custom {
+      padding-right: 42px;
+      width: 100%;
+    }
+
+    .btn-toggle-eye {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      color: #7b7268;
+      padding: 4px 6px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .btn-toggle-eye:hover {
+      color: var(--kech-terracotta);
+    }
+
+    /* Stylized Custom Listbox */
+    .native-select-hidden {
+      position: absolute !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 1px !important;
+      height: 1px !important;
+    }
+
+    .kech-listbox {
+      position: relative;
+      user-select: none;
+    }
+
+    .kech-listbox-trigger {
+      width: 100%;
+      border-radius: 13px;
+      border: 1.5px solid #e3dbd1;
+      padding: 10px 13px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: linear-gradient(180deg, #ffffff 0%, #fcf8f3 100%);
+      color: var(--kech-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 7px rgba(30, 27, 24, 0.04);
+    }
+
+    .kech-listbox-trigger:hover {
+      border-color: rgba(200, 75, 49, 0.45);
+    }
+
+    .kech-listbox.open .kech-listbox-trigger {
+      border-color: var(--kech-terracotta);
+      box-shadow: 0 0 0 3px rgba(200, 75, 49, 0.14);
+      background: #ffffff;
+    }
+
+    .kech-listbox-value {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .kech-listbox-chevron {
+      color: var(--kech-terracotta);
+      font-size: 0.78rem;
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .kech-listbox.open .kech-listbox-chevron {
+      transform: rotate(180deg);
+    }
+
+    .kech-listbox-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-radius: 15px;
+      border: 1.5px solid rgba(200, 75, 49, 0.22);
+      box-shadow: 0 14px 30px rgba(30, 27, 24, 0.16);
+      padding: 6px;
+      max-height: 245px;
+      overflow-y: auto;
+      z-index: 1060;
+      animation: dropFade 0.16s ease;
+    }
+
+    .kech-listbox.open .kech-listbox-menu {
+      display: block;
+    }
+
+    .kech-listbox-option {
+      width: 100%;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--kech-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .kech-listbox-option:hover {
+      background: #fff4ee;
+      color: var(--kech-terracotta-dark);
+    }
+
+    .kech-listbox-option.selected {
+      background: rgba(200, 75, 49, 0.11);
+      color: var(--kech-terracotta-dark);
+      font-weight: 800;
+    }
+
+    .kech-listbox-option.manual-option {
+      margin-top: 4px;
+      border-top: 1px dashed #ebe4da;
+      border-radius: 10px;
+      padding-top: 10px;
+      color: #9a3412;
+      font-weight: 800;
+      background: #fffaf5;
+    }
+
+    .kech-listbox-option .check-icon {
+      opacity: 0;
+      color: var(--kech-terracotta);
+      font-size: 0.8rem;
+    }
+
+    .kech-listbox-option.selected .check-icon {
+      opacity: 1;
+    }
+
+    @keyframes dropFade {
+      from { opacity: 0; transform: translateY(-4px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .manual-input-wrap {
+      margin-top: 8px;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .btn-gps {
+      background: #1E1B18;
+      color: #fff;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-gps:active {
+      transform: scale(0.97);
+    }
+
+    /* Filter Chips */
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      white-space: nowrap;
+      border-radius: 50px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1.5px solid #e5dfd7;
+      background: #fff;
+      color: #555;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip.active {
+      background: var(--kech-terracotta);
+      color: #fff;
+      border-color: var(--kech-terracotta);
+      box-shadow: 0 3px 10px rgba(200, 75, 49, 0.25);
+    }
+
+    .btn-shuffle {
+      background: #ffffff;
+      color: var(--kech-terracotta-dark);
+      border: 1.5px solid rgba(200, 75, 49, 0.25);
+      border-radius: 50px;
+      padding: 4px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-shuffle:active {
+      transform: scale(0.96);
+      background: #fff4ef;
+    }
+
+    /* Empty State Informative Box */
+    .empty-filter-alert {
+      background: #ffffff;
+      border: 1.5px dashed rgba(200, 75, 49, 0.35);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .empty-filter-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: #fff3ec;
+      color: var(--kech-terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+    }
+
+    /* Driver Card */
+    .driver-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      position: relative;
+      transition: transform 0.15s ease;
+    }
+
+    .driver-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #FFE4D6, #FFD0B8);
+      color: var(--kech-terracotta-dark);
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .status-dot {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .status-online {
+      background-color: #198754;
+    }
+
+    .status-busy {
+      background-color: #dc3545;
+    }
+
+    .distance-badge {
+      background: #FFF3E0;
+      color: #B85D00;
+      font-weight: 800;
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tag-badge {
+      background: #f3f0ec;
+      color: #4a453f;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nego-badge {
+      background: #e9f7ef;
+      color: #146c43;
+      border: 1px dashed #75b798;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #ebe5dd;
+    }
+
+    .btn-action-call {
+      background: #f1f3f5;
+      color: #1E1B18;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-action-wa {
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-action-book {
+      background: var(--kech-terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Quartier Map Grid */
+    .quartier-tile {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1.5px solid #ece5dd;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quartier-tile:hover, .quartier-tile.selected {
+      border-color: var(--kech-terracotta);
+      background: #fff8f4;
+    }
+
+    /* Driver Authenticated Session Card */
+    .driver-auth-box {
+      background: linear-gradient(135deg, #fffaf5, #fff3e8);
+      border: 1.5px solid rgba(200, 75, 49, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .driver-session-badge {
+      background: #e9f7ef;
+      border: 1px solid #a3cfbb;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .driver-password-box {
+      background: #fcfaf7;
+      border: 1px solid #e7dfd5;
+      border-radius: 13px;
+      padding: 11px;
+      margin-top: 12px;
+    }
+
+    /* Admin Panel Cards */
+    .admin-banner {
+      background: linear-gradient(135deg, #1E1B18, #362f29);
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .admin-item-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 12px 14px;
+      border: 1px solid #e9e2d8;
+      margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Footer Credit & Admin Reclamation Trigger */
+    .dev-credit {
+      text-align: center;
+      margin-top: 16px;
+      padding-bottom: 8px;
+    }
+
+    .dev-credit-line {
+      font-size: 0.74rem;
+      color: #6c6359;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dev-credit-line strong {
+      color: var(--kech-terracotta-dark);
+      font-weight: 800;
+    }
+
+    .reclamation-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--kech-terracotta-dark);
+      background: transparent;
+      border: none;
+      padding: 2px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .reclamation-trigger:hover {
+      background: rgba(200, 75, 49, 0.08);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .swal2-popup .kech-listbox-menu {
+      z-index: 2000;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Top Header -->
+  <header class="app-header">
+    <div class="brand-logo">
+      <div class="brand-icon">
+        <i class="fa-solid fa-truck-pickup"></i>
+      </div>
+      <div class="min-w-0">
+        <div class="brand-title">Triporteur Kéch</div>
+        <div class="brand-subtitle">تريبورتور مراكش • Rapide & Proche</div>
+      </div>
+    </div>
+    <div class="city-pill">
+      <i class="fa-solid fa-location-dot text-warning"></i>
+      <span>Marrakech</span>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container-fluid px-3" style="max-width: 620px;">
+
+    <!-- VIEW 1: TROUVER UN TRIPORTEUR -->
+    <section id="view-search" class="view-section active">
+
+      <!-- Location & Proximity Box -->
+      <div class="hero-search-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <label for="clientQuartierSelect" class="fw-bold small text-uppercase text-muted mb-0">
+            <i class="fa-solid fa-filter text-danger me-1"></i> Filtrer par quartier :
+          </label>
+          <span id="gpsStatusBadge" class="badge bg-light text-dark border small">
+            <i class="fa-solid fa-layer-group text-secondary me-1"></i>Tous les quartiers
+          </span>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-7">
+            <select id="clientQuartierSelect" class="native-select-hidden">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="col-5">
+            <button type="button" id="btnUseGps" class="btn-gps w-100 h-100">
+              <i class="fa-solid fa-location-crosshairs text-warning"></i>
+              <span>Position GPS</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Manual Input for Client Quartier -->
+        <div id="clientQuartierManualWrap" class="manual-input-wrap">
+          <input type="text" id="clientQuartierManualInput" class="form-control form-control-custom" placeholder="Kteb smit l'quartier aw l'blassa f Marrakech...">
+        </div>
+
+        <!-- Search Input -->
+        <div class="mt-2 position-relative">
+          <input type="text" id="searchKeyword" class="form-control form-control-custom ps-5" placeholder="Qelleb b smiya, quartier, r7il, sla3...">
+          <i class="fa-solid fa-magnifying-glass position-absolute text-muted" style="left: 16px; top: 50%; transform: translateY(-50%);"></i>
+        </div>
+      </div>
+
+      <!-- Category / Status Filter Chips -->
+      <div class="chips-scroll" id="filterChips">
+        <button type="button" class="filter-chip active" data-filter="all">
+          <i class="fa-solid fa-border-all me-1"></i>Koulchi (<span id="countAll">0</span>)
+        </button>
+        <button type="button" class="filter-chip" data-filter="available">
+          <i class="fa-solid fa-circle-check text-success me-1"></i>Disponible daba
+        </button>
+        <button type="button" class="filter-chip" data-filter="R7il / Meubles">
+          <i class="fa-solid fa-couch me-1"></i>R7il & Meubles
+        </button>
+        <button type="button" class="filter-chip" data-filter="Sla3 / Gros">
+          <i class="fa-solid fa-boxes-stacked me-1"></i>Sla3 & Marchandise
+        </button>
+        <button type="button" class="filter-chip" data-filter="Bni / Matériaux">
+          <i class="fa-solid fa-trowel-bricks me-1"></i>Bni & Matériaux
+        </button>
+        <button type="button" class="filter-chip" data-filter="Livraison">
+          <i class="fa-solid fa-motorcycle me-1"></i>Livraison Rapide
+        </button>
+      </div>
+
+      <!-- Results Header -->
+      <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+        <h6 class="fw-800 mb-0" id="resultsSectionTitle" style="font-size: 0.95rem;">
+          <i class="fa-solid fa-truck-pickup text-warning me-1"></i>Triporteurs Marrakech
+        </h6>
+        <button type="button" id="btnShuffleList" class="btn-shuffle">
+          <i class="fa-solid fa-arrows-rotate"></i>
+          <span>Mélanger</span>
+        </button>
+      </div>
+
+      <!-- Drivers List Container -->
+      <div id="driversContainer"></div>
+
+    </section>
+
+    <!-- VIEW 2: QUARTIERS MARRAKECH -->
+    <section id="view-quartiers" class="view-section">
+      <div class="hero-search-card">
+        <h5 class="fw-bold mb-1"><i class="fa-solid fa-map-location-dot text-danger me-2"></i>Quartiers de Marrakech</h5>
+        <p class="text-muted small mb-3">Khtar quartier bach tchouf les triporteurs li waqfin fih daba.</p>
+        <div class="row g-2" id="quartiersGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ESPACE LIVREUR (CONNEXION SÉCURISÉE + INSCRIPTION) -->
+    <section id="view-register" class="view-section">
+
+      <!-- 1. CONNEXION CHAUFFEUR (SMIYTO + MOT DE PASSE PERSONNALISÉ) -->
+      <div class="hero-search-card">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <h6 class="fw-800 mb-0">
+            <i class="fa-solid fa-user-lock text-danger me-2"></i>Espace Chauffeur (Connexion)
+          </h6>
+          <span class="badge bg-dark-subtle text-dark border" style="font-size:0.7rem;">Sécurisé</span>
+        </div>
+
+        <!-- Login Form (Visible when NOT logged in) -->
+        <div id="driverLoginPanel" class="driver-auth-box">
+          <p class="small text-muted mb-2">
+            Dkhel b <strong>smiytek</strong> o <strong>mot de passe</strong> li khtariti f l'inscription bach tbeddel l'état dyalk (Disponible / Occupé) aw l'quartier :
+          </p>
+          <form id="driverLoginForm">
+            <div class="mb-2">
+              <label class="form-label fw-bold small mb-1">Smiya dyalk (Identifiant) *</label>
+              <input type="text" id="loginDriverName" class="form-control form-control-custom py-2" placeholder="Ex: Youssef Benali" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold small mb-1">Mot de passe *</label>
+              <div class="password-input-group">
+                <input type="password" id="loginDriverPassword" class="form-control form-control-custom py-2" placeholder="Kteb mot de passe dyalk..." required>
+                <button type="button" class="btn-toggle-eye js-toggle-pwd" data-target="loginDriverPassword" aria-label="Afficher mot de passe">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark fw-bold w-100 rounded-3 py-2">
+              <i class="fa-solid fa-right-to-bracket text-warning me-2"></i>Se connecter (Dkhoul)
+            </button>
+          </form>
+        </div>
+
+        <!-- Authenticated Driver Controls (Visible ONLY after valid login) -->
+        <div id="driverAuthenticatedPanel" style="display: none;">
+          <div class="driver-session-badge mb-3 d-flex justify-content-between align-items-center gap-2">
+            <div>
+              <div class="fw-800 text-dark" id="authDriverNameDisplay">-</div>
+              <div class="small text-muted">
+                <i class="fa-solid fa-phone me-1"></i><span id="authDriverPhoneDisplay">-</span>
+              </div>
+              <div class="mt-1">
+                <span id="authDriverStatusBadge" class="badge bg-success">Disponible</span>
+                <span class="badge bg-light text-dark border ms-1" id="authDriverQuartierBadge">-</span>
+              </div>
+            </div>
+            <button type="button" id="btnDriverLogout" class="btn btn-sm btn-outline-danger fw-bold rounded-3">
+              <i class="fa-solid fa-right-from-bracket me-1"></i>Khrouj
+            </button>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label fw-bold small mb-1">Fin kayna blasstek daba f Marrakech ?</label>
+            <input type="text" id="liveQuartierInput" list="marrakechQuartiersDatalist" class="form-control form-control-custom" placeholder="Kteb aw khtar quartier f Marrakech...">
+            <datalist id="marrakechQuartiersDatalist"></datalist>
+            <select id="liveQuartierSelect" class="native-select-hidden mt-2"></select>
+          </div>
+
+          <div class="d-flex gap-2 mt-3">
+            <button type="button" id="btnToggleAvail" class="btn btn-outline-success fw-bold flex-fill rounded-3 btn-sm py-2">
+              <i class="fa-solid fa-power-off me-1"></i>Disponible / Occupé
+            </button>
+            <button type="button" id="btnSaveLiveQuartier" class="btn btn-dark fw-bold flex-fill rounded-3 btn-sm py-2">
+              <i class="fa-solid fa-location-arrow text-warning me-1"></i>Valider Blassa Daba
+            </button>
+          </div>
+
+          <!-- Change Driver Password Section -->
+          <div class="driver-password-box">
+            <div class="fw-bold small text-dark mb-2">
+              <i class="fa-solid fa-key text-warning me-1"></i>Beddel Mot de passe dyalek
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="password-input-group">
+                  <input type="password" id="newDriverPassword" class="form-control form-control-custom py-2" placeholder="Mot de passe jdid">
+                  <button type="button" class="btn-toggle-eye js-toggle-pwd" data-target="newDriverPassword" aria-label="Afficher">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="password-input-group">
+                  <input type="password" id="confirmNewDriverPassword" class="form-control form-control-custom py-2" placeholder="Confirmer">
+                  <button type="button" class="btn-toggle-eye js-toggle-pwd" data-target="confirmNewDriverPassword" aria-label="Afficher">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="button" id="btnChangeDriverPassword" class="btn btn-outline-dark fw-bold w-100 rounded-3 btn-sm py-2">
+                  <i class="fa-solid fa-shield-halved me-1"></i>Enregistrer le nouveau mot de passe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. INSCRIPTION NOUVEAU LIVREUR (TRIPORTEUR) -->
+      <div class="hero-search-card">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <div class="brand-icon" style="background: var(--kech-terracotta); color: #fff;">
+            <i class="fa-solid fa-id-card"></i>
+          </div>
+          <div>
+            <h5 class="fw-bold mb-0">Tsjel k-Chauffeur Jdid</h5>
+            <small class="text-muted">Zid smiytek f l'app o khtar mot de passe khass bik</small>
+          </div>
+        </div>
+
+        <form id="driverRegisterForm" class="mt-3">
+          <div class="mb-3">
+            <label class="form-label fw-bold small">Smiya o L'kniya (Identifiant) *</label>
+            <input type="text" id="regName" class="form-control form-control-custom" placeholder="Ex: Youssef Alami" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small">Numéro Téléphone / WhatsApp *</label>
+            <input type="tel" id="regPhone" class="form-control form-control-custom" placeholder="Ex: 0661234567" required>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label fw-bold small">Khtar Mot de passe *</label>
+              <div class="password-input-group">
+                <input type="password" id="regPassword" class="form-control form-control-custom" placeholder="Min. 4 caractères" required>
+                <button type="button" class="btn-toggle-eye js-toggle-pwd" data-target="regPassword" aria-label="Afficher">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Confirmer Mot de passe *</label>
+              <div class="password-input-group">
+                <input type="password" id="regPasswordConfirm" class="form-control form-control-custom" placeholder="3awed kteb l'code" required>
+                <button type="button" class="btn-toggle-eye js-toggle-pwd" data-target="regPasswordConfirm" aria-label="Afficher">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-text text-muted small">
+                <i class="fa-solid fa-key text-warning me-1"></i>Khtar mot de passe li t3qel 3lih bach tdkhol bih l'compte dyalk.
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label fw-bold small">Quartier (Station) *</label>
+              <select id="regQuartier" class="native-select-hidden" required>
+                <!-- Populated dynamically -->
+              </select>
+              <div id="regQuartierManualWrap" class="manual-input-wrap">
+                <input type="text" id="regQuartierManual" class="form-control form-control-custom" placeholder="Smit l'quartier...">
+              </div>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold small">Type Triporteur *</label>
+              <select id="regVehicle" class="native-select-hidden">
+                <option value="Docker 150cc">Docker 150cc</option>
+                <option value="Docker 200cc (Kbir)">Docker 200cc (Kbir)</option>
+                <option value="Sanya / Jincheng">Sanya / Jincheng</option>
+                <option value="Triporteur Bâché">Triporteur Bâché (Mghatti)</option>
+                <option value="__MANUAL__">✏️ Autre / Saisie manuelle...</option>
+              </select>
+              <div id="regVehicleManualWrap" class="manual-input-wrap">
+                <input type="text" id="regVehicleManual" class="form-control form-control-custom" placeholder="Marque / Modèle...">
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-2 mb-3">
+            <div class="col-12">
+              <label class="form-label fw-bold small">Spécialité *</label>
+              <select id="regSpecialty" class="native-select-hidden">
+                <option value="R7il / Meubles">R7il & Meubles</option>
+                <option value="Sla3 / Gros">Sla3 & Marchandise</option>
+                <option value="Bni / Matériaux">Bni & Matériaux</option>
+                <option value="Livraison">Livraison Rapide</option>
+                <option value="__MANUAL__">✏️ Autre / Saisie manuelle...</option>
+              </select>
+              <div id="regSpecialtyManualWrap" class="manual-input-wrap">
+                <input type="text" id="regSpecialtyManual" class="form-control form-control-custom" placeholder="Type de transport...">
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-light border d-flex align-items-center gap-2 py-2 px-3 mb-3 rounded-3">
+            <i class="fa-solid fa-handshake text-success fs-5"></i>
+            <div class="small fw-semibold text-dark">
+              Tarification : <strong>À négocier directement</strong> m3a l'client 3la hssab l'masafa o l'hamoula.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold small">Mola7ada (Optionnel)</label>
+            <input type="text" id="regNote" class="form-control form-control-custom" placeholder="Ex: Triporteur nqi, 3andi l'7bal o l'bâche...">
+          </div>
+
+          <button type="submit" class="btn w-100 py-3 fw-bold text-white rounded-3 shadow-sm" style="background: var(--kech-terracotta);">
+            <i class="fa-solid fa-circle-plus me-2"></i>Tsjel Daba f Marrakech
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ESPACE ADMIN (POUVOIR ABSOLU - MOT DE PASSE: Seddik) -->
+    <section id="view-admin" class="view-section">
+      <div class="admin-banner d-flex justify-content-between align-items-center gap-2">
+        <div>
+          <div class="fw-800 fs-6"><i class="fa-solid fa-crown text-warning me-1"></i> Espace Admin Suprême</div>
+          <div class="small text-white-50">Gestion complète des transporteurs & demandes / réclamations</div>
+        </div>
+        <button type="button" id="btnLockAdmin" class="btn btn-sm btn-outline-light fw-bold rounded-3">
+          <i class="fa-solid fa-lock me-1"></i>Verrouiller
+        </button>
+      </div>
+
+      <!-- Admin Sub-Tabs -->
+      <div class="d-flex gap-2 mb-3">
+        <button type="button" id="adminTabDrivers" class="btn btn-dark fw-bold flex-fill rounded-3 btn-sm py-2">
+          <i class="fa-solid fa-truck-pickup me-1"></i>Transporteurs (<span id="adminDriversCount">0</span>)
+        </button>
+        <button type="button" id="adminTabDemandes" class="btn btn-outline-dark fw-bold flex-fill rounded-3 btn-sm py-2">
+          <i class="fa-solid fa-clipboard-list me-1"></i>Demandes & Réclamations (<span id="adminDemandesCount">0</span>)
+        </button>
+      </div>
+
+      <!-- Admin Drivers Panel -->
+      <div id="adminDriversPanel">
+        <div class="hero-search-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold mb-0"><i class="fa-solid fa-user-plus text-success me-1"></i>Ajouter un Transporteur</h6>
+            <button type="button" id="btnResetDefaultDrivers" class="btn btn-outline-secondary btn-sm rounded-pill py-0 px-2" style="font-size:0.72rem;">
+              Réinitialiser défaut
+            </button>
+          </div>
+          <form id="adminAddDriverForm" class="row g-2">
+            <div class="col-6">
+              <input type="text" id="admDrvName" class="form-control form-control-custom py-2" placeholder="Nom chauffeur *" required>
+            </div>
+            <div class="col-6">
+              <input type="tel" id="admDrvPhone" class="form-control form-control-custom py-2" placeholder="Téléphone *" required>
+            </div>
+            <div class="col-6">
+              <input type="text" id="admDrvPassword" class="form-control form-control-custom py-2" placeholder="Mot de passe *" required>
+            </div>
+            <div class="col-6">
+              <input type="text" id="admDrvQuartier" list="marrakechQuartiersDatalist" class="form-control form-control-custom py-2" placeholder="Quartier *" required>
+            </div>
+            <div class="col-6">
+              <input type="text" id="admDrvVehicle" class="form-control form-control-custom py-2" placeholder="Type triporteur" value="Docker 150cc">
+            </div>
+            <div class="col-6">
+              <input type="text" id="admDrvSpecialty" class="form-control form-control-custom py-2" placeholder="Spécialité" value="R7il / Meubles">
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-success fw-bold w-100 rounded-3 btn-sm py-2">
+                <i class="fa-solid fa-plus me-1"></i>Ajouter le transporteur
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="adminDriversList"></div>
+      </div>
+
+      <!-- Admin Demandes & Réclamations Panel -->
+      <div id="adminDemandesPanel" style="display:none;">
+        <div class="hero-search-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold mb-0"><i class="fa-solid fa-file-circle-plus text-primary me-1"></i>Nouvelle Demande / Réclamation</h6>
+            <button type="button" id="btnClearAllDemandes" class="btn btn-outline-danger btn-sm rounded-pill py-0 px-2" style="font-size:0.72rem;">
+              Tout supprimer
+            </button>
+          </div>
+          <form id="adminAddDemandeForm" class="row g-2">
+            <div class="col-6">
+              <input type="text" id="admDemClient" class="form-control form-control-custom py-2" placeholder="Nom client *" required>
+            </div>
+            <div class="col-6">
+              <input type="tel" id="admDemPhone" class="form-control form-control-custom py-2" placeholder="Tél client *" required>
+            </div>
+            <div class="col-6">
+              <select id="admDemType" class="native-select-hidden">
+                <option value="Réclamation">Réclamation</option>
+                <option value="Demande Triporteur">Demande Triporteur</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <input type="text" id="admDemTarget" list="marrakechQuartiersDatalist" class="form-control form-control-custom py-2" placeholder="Quartier / Chauffeur">
+            </div>
+            <div class="col-12">
+              <input type="text" id="admDemDesc" class="form-control form-control-custom py-2" placeholder="Détails de la demande ou réclamation *" required>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary fw-bold w-100 rounded-3 btn-sm py-2">
+                <i class="fa-solid fa-plus me-1"></i>Enregistrer la demande
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div id="adminDemandesList"></div>
+      </div>
+    </section>
+
+    <footer class="dev-credit" aria-label="Crédit développeur et réclamation">
+      <div class="dev-credit-line">Créé avec pation par <strong>M.Seddik ELidrissi</strong></div>
+      <button type="button" id="btnOpenReclamation" class="reclamation-trigger">
+        <i class="fa-brands fa-whatsapp text-success"></i>
+        <span>Pour toute réclamation contacter l'admi</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Fixed Bottom Navigation (With Admin Button Included) -->
+  <nav class="app-footer">
+    <button type="button" class="nav-tab-btn active" data-target="view-search">
+      <i class="fa-solid fa-magnifying-glass-location"></i>
+      <span>Trouver</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-target="view-quartiers">
+      <i class="fa-solid fa-map-pin"></i>
+      <span>Quartiers</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-target="view-register">
+      <i class="fa-solid fa-truck-fast"></i>
+      <span>Livreur</span>
+    </button>
+    <button type="button" id="footerAdminBtn" class="nav-tab-btn" data-target="view-admin">
+      <i class="fa-solid fa-shield-halved"></i>
+      <span id="footerAdminLabel">Admin</span>
+    </button>
+  </nav>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js"></script>
+
+  <script>
+    const ALL_QUARTIERS_VALUE = "__ALL__";
+    const MANUAL_VALUE = "__MANUAL__";
+    const ADMIN_PASSWORD = "Seddik";
+    const ADMIN_WHATSAPP = "212608975435";
+
+    // 👇 COLLER ICI LE NOUVEAU LIEN DE DÉPLOIEMENT GOOGLE APPS SCRIPT (https://script.google.com/macros/s/.../exec) 👇
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNtlyEW9p-Hur0XEsHmZGX-Au4IUqOCqmlLlgWfb3zOAMEUYj0JYf97Q5-0wrWBAUz/exec";
+
+    // Comprehensive Marrakech Quartiers with real GPS coordinates
+    const MARRAKECH_QUARTIERS = [
+      { id: "gueliz", name: "Guéliz", ar: "كيليز", lat: 31.6349, lng: -8.0104 },
+      { id: "medina", name: "Médina / Jemaa El Fna", ar: "المدينة القديمة", lat: 31.6258, lng: -7.9891 },
+      { id: "sidi_ghanem", name: "Sidi Ghanem (Zone Ind.)", ar: "سيدي غانم", lat: 31.6708, lng: -8.0342 },
+      { id: "mhamid", name: "M'hamid", ar: "المحاميد", lat: 31.5925, lng: -8.0461 },
+      { id: "daoudiate", name: "Daoudiate", ar: "الداوديات", lat: 31.6531, lng: -7.9972 },
+      { id: "syba", name: "Sidi Youssef Ben Ali (SYBA)", ar: "سيدي يوسف بن علي", lat: 31.6083, lng: -7.9714 },
+      { id: "massira", name: "Massira 1 / 2 / 3", ar: "المسيرة", lat: 31.6295, lng: -8.0536 },
+      { id: "targa", name: "Targa", ar: "تاركة", lat: 31.6442, lng: -8.0478 },
+      { id: "annakhil", name: "Annakhil (Palmeraie)", ar: "النخيل", lat: 31.6625, lng: -7.9639 },
+      { id: "menara", name: "Menara / Aéroport", ar: "المنارة", lat: 31.6133, lng: -8.0247 },
+      { id: "hay_hassani", name: "Hay Hassani", ar: "الحي الحسني", lat: 31.6181, lng: -8.0439 },
+      { id: "azli", name: "Azli", ar: "أزلي", lat: 31.6119, lng: -8.0361 },
+      { id: "hivernage", name: "Hivernage", ar: "الإيفيرناج", lat: 31.6235, lng: -8.0065 },
+      { id: "amerchich", name: "Amerchich", ar: "أمرشيش", lat: 31.6570, lng: -8.0270 },
+      { id: "iziki", name: "Iziki", ar: "إزيكي", lat: 31.6215, lng: -8.0580 },
+      { id: "alfath", name: "Al Fath", ar: "الفتح", lat: 31.5980, lng: -8.0350 },
+      { id: "abwab_marrakech", name: "Abwab Marrakech", ar: "أبواب مراكش", lat: 31.6020, lng: -8.0480 },
+      { id: "bab_doukkala", name: "Bab Doukkala", ar: "باب دكالة", lat: 31.6345, lng: -7.9965 },
+      { id: "bab_gheumat", name: "Bab Aghmat", ar: "باب أغمات", lat: 31.6200, lng: -7.9760 },
+      { id: "mellah", name: "Mellah / Berrima", ar: "الملاح", lat: 31.6195, lng: -7.9830 },
+      { id: "kasbah", name: "Kasbah", ar: "القصبة", lat: 31.6165, lng: -7.9895 },
+      { id: "semmlalia", name: "Semmlalia", ar: "سملالية", lat: 31.6460, lng: -8.0120 },
+      { id: "majorelle", name: "Majorelle / Victor Hugo", ar: "ماجوريل", lat: 31.6413, lng: -8.0032 },
+      { id: "bouakkaz", name: "Bouakkaz", ar: "بوعكاز", lat: 31.6050, lng: -8.0220 },
+      { id: "diour_makhzen", name: "Diour El Makhzen", ar: "دور المخزن", lat: 31.6130, lng: -7.9790 },
+      { id: "jnan_awrad", name: "Jnan Awrad", ar: "جنان أوراد", lat: 31.6495, lng: -8.0585 },
+      { id: "al_mazar", name: "Al Mazar / Agdal", ar: "المزار", lat: 31.5970, lng: -7.9950 },
+      { id: "tamansourt_route", name: "Route de Safi / Ain Itti", ar: "طريق آسفي", lat: 31.6820, lng: -8.0220 },
+      { id: "ourika_route", name: "Route d'Ourika", ar: "طريق أوريكا", lat: 31.5860, lng: -7.9820 },
+      { id: "tameslouht_route", name: "Route d'Amizmiz / Tamesloht", ar: "طريق أمزميز", lat: 31.5680, lng: -8.0320 }
+    ];
+
+    // Default Initial Drivers in Marrakech (Each with their chosen password)
+    const DEFAULT_DRIVERS = [
+      {
+        id: "drv_1",
+        name: "Youssef Benali",
+        phone: "0661458920",
+        password: "0661458920",
+        quartier: "Sidi Ghanem (Zone Ind.)",
+        vehicle: "Docker 200cc (Kbir)",
+        specialty: "Sla3 / Gros",
+        available: true,
+        rating: 4.9,
+        trips: 142,
+        note: "Spécialiste dépôt Sidi Ghanem, bâche étanche disponible."
+      },
+      {
+        id: "drv_2",
+        name: "Abderrahim El Idrissi",
+        phone: "0672891034",
+        password: "0672891034",
+        quartier: "Guéliz",
+        vehicle: "Docker 150cc",
+        specialty: "R7il / Meubles",
+        available: true,
+        rating: 4.8,
+        trips: 98,
+        note: "Transport électroménager et meubles avec soin."
+      },
+      {
+        id: "drv_3",
+        name: "Mustapha Ait Brahim",
+        phone: "0654129876",
+        password: "0654129876",
+        quartier: "M'hamid",
+        vehicle: "Triporteur Bâché",
+        specialty: "R7il / Meubles",
+        available: true,
+        rating: 4.7,
+        trips: 215,
+        note: "Khidma 7/7 f M'hamid, Menara o Massira."
+      },
+      {
+        id: "drv_4",
+        name: "Rachid Oukacha",
+        phone: "0619874321",
+        password: "0619874321",
+        quartier: "Médina / Jemaa El Fna",
+        vehicle: "Sanya / Jincheng",
+        specialty: "Livraison",
+        available: true,
+        rating: 4.9,
+        trips: 310,
+        note: "Kandkhol l'derb dyal l'Médina b souhoula."
+      },
+      {
+        id: "drv_5",
+        name: "Hamid Tazi",
+        phone: "0668321459",
+        password: "0668321459",
+        quartier: "Daoudiate",
+        vehicle: "Docker 200cc (Kbir)",
+        specialty: "Bni / Matériaux",
+        available: false,
+        rating: 4.6,
+        trips: 87,
+        note: "Ciment, zelij, rmla o matériaux de construction."
+      },
+      {
+        id: "drv_6",
+        name: "Karim Bouzidi",
+        phone: "0663901288",
+        password: "0663901288",
+        quartier: "Massira 1 / 2 / 3",
+        vehicle: "Docker 150cc",
+        specialty: "Sla3 / Gros",
+        available: true,
+        rating: 4.8,
+        trips: 164,
+        note: "Rapide f Massira, Targa o Hay Hassani."
+      },
+      {
+        id: "drv_7",
+        name: "Hassan El Mansouri",
+        phone: "0677543219",
+        password: "0677543219",
+        quartier: "Sidi Youssef Ben Ali (SYBA)",
+        vehicle: "Docker 200cc (Kbir)",
+        specialty: "Bni / Matériaux",
+        available: true,
+        rating: 4.7,
+        trips: 129,
+        note: "Disponible f SYBA o Annakhil."
+      }
+    ];
+
+    const STORAGE_KEY = "triporteur_kech_drivers_v2";
+    const DEMANDES_STORAGE_KEY = "triporteur_kech_demandes_v1";
+    const AUTH_DRIVER_SESSION_KEY = "triporteur_kech_auth_driver_id";
+
+    let drivers = [];
+    let demandes = [];
+    let isAdminAuthenticated = false;
+    let authenticatedDriverId = null;
+    let currentFilter = "all";
+    let userLocation = {
+      mode: "all",
+      quartierName: "",
+      lat: null,
+      lng: null
+    };
+
+    function isRemoteConfigured() {
+      return typeof APPS_SCRIPT_URL === "string" &&
+        APPS_SCRIPT_URL.startsWith("https://script.google.com/macros/s/");
+    }
+
+    async function pushRemote(action, extraData = {}) {
+      if (!isRemoteConfigured()) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...extraData })
+        });
+      } catch (err) {
+        console.warn("Sync warning:", err);
+      }
+    }
+
+    async function pullRemote() {
+      if (!isRemoteConfigured()) return;
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { method: "GET" });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.drivers) && data.drivers.length > 0) {
+            drivers = data.drivers.map(normalizeDriverRecord);
+            saveDriversLocal();
+          }
+          if (Array.isArray(data.demandes)) {
+            demandes = data.demandes;
+            saveDemandesLocal();
+          }
+          refreshAuthenticatedDriverUI();
+          renderDrivers();
+          renderQuartiersGrid();
+          if (isAdminAuthenticated) {
+            renderAdminDrivers();
+            renderAdminDemandes();
+          }
+        }
+      } catch (err) {
+        console.warn("Fetch warning:", err);
+      }
+    }
+
+    function normalizeDriverRecord(d) {
+      return {
+        ...d,
+        password: (d.password !== undefined && d.password !== null && String(d.password).trim() !== "")
+          ? String(d.password).trim()
+          : String(d.phone || "").trim()
+      };
+    }
+
+    function normalizeName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+    }
+
+    function verifyDriverPassword(driver, enteredPassword) {
+      const storedPwd = (driver.password !== undefined && driver.password !== null && String(driver.password).trim() !== "")
+        ? String(driver.password).trim()
+        : String(driver.phone || "").trim();
+      return storedPwd === String(enteredPassword || "").trim();
+    }
+
+    function getAuthenticatedDriver() {
+      if (!authenticatedDriverId) return null;
+      return drivers.find(d => d.id === authenticatedDriverId) || null;
+    }
+
+    function setAuthenticatedDriverSession(driverId) {
+      authenticatedDriverId = driverId || null;
+      try {
+        if (authenticatedDriverId) {
+          sessionStorage.setItem(AUTH_DRIVER_SESSION_KEY, authenticatedDriverId);
+        } else {
+          sessionStorage.removeItem(AUTH_DRIVER_SESSION_KEY);
+        }
+      } catch (e) {}
+      refreshAuthenticatedDriverUI();
+    }
+
+    function refreshAuthenticatedDriverUI() {
+      const loginPanel = document.getElementById("driverLoginPanel");
+      const authPanel = document.getElementById("driverAuthenticatedPanel");
+      const drv = getAuthenticatedDriver();
+
+      if (!drv) {
+        authenticatedDriverId = null;
+        loginPanel.style.display = "block";
+        authPanel.style.display = "none";
+        return;
+      }
+
+      loginPanel.style.display = "none";
+      authPanel.style.display = "block";
+
+      document.getElementById("authDriverNameDisplay").textContent = drv.name;
+      document.getElementById("authDriverPhoneDisplay").textContent = drv.phone;
+
+      const statusBadge = document.getElementById("authDriverStatusBadge");
+      statusBadge.className = `badge ${drv.available ? "bg-success" : "bg-danger"}`;
+      statusBadge.textContent = drv.available ? "Disponible" : "Occupé";
+
+      document.getElementById("authDriverQuartierBadge").textContent = drv.quartier;
+
+      const liveInput = document.getElementById("liveQuartierInput");
+      const liveSelect = document.getElementById("liveQuartierSelect");
+      if (liveInput) liveInput.value = drv.quartier;
+      const match = MARRAKECH_QUARTIERS.find(q => q.name.toLowerCase() === drv.quartier.toLowerCase());
+      if (match && liveSelect) {
+        setListboxValueSilent(liveSelect, match.name);
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadDriversFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(normalizeDriverRecord);
+          }
+        }
+      } catch (err) {
+        console.warn("Storage fallback:", err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DRIVERS));
+    }
+
+    function saveDriversLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(drivers));
+      } catch (err) {
+        console.warn("Failed to save drivers:", err);
+      }
+    }
+
+    function loadDemandesFromStorage() {
+      try {
+        const raw = localStorage.getItem(DEMANDES_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Demandes storage fallback:", err);
+      }
+      return [];
+    }
+
+    function saveDemandesLocal() {
+      try {
+        localStorage.setItem(DEMANDES_STORAGE_KEY, JSON.stringify(demandes));
+      } catch (err) {
+        console.warn("Failed to save demandes:", err);
+      }
+    }
+
+    function calculateDistance(lat1, lon1, lat2, lon2) {
+      if (lat1 == null || lon1 == null || lat2 == null || lon2 == null) return null;
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function formatMoroccanWhatsApp(phone) {
+      let cleaned = String(phone || "").replace(/\D/g, "");
+      if (cleaned.startsWith("0")) {
+        cleaned = "212" + cleaned.substring(1);
+      } else if (!cleaned.startsWith("212") && cleaned.length === 9) {
+        cleaned = "212" + cleaned;
+      }
+      return cleaned;
+    }
+
+    function syncStylizedListbox(selectEl, onChangeCallback) {
+      if (!selectEl) return;
+
+      let wrapper = selectEl.nextElementSibling;
+      if (!wrapper || !wrapper.classList.contains("kech-listbox")) {
+        wrapper = document.createElement("div");
+        wrapper.className = "kech-listbox";
+        selectEl.parentNode.insertBefore(wrapper, selectEl.nextSibling);
+      }
+
+      const selectedOption = selectEl.options[selectEl.selectedIndex] || selectEl.options[0];
+      const currentLabel = selectedOption ? selectedOption.textContent : "Choisir...";
+
+      const optionsMarkup = Array.from(selectEl.options).map(opt => {
+        const isSelected = opt.value === selectEl.value;
+        const isManual = opt.value === MANUAL_VALUE;
+        return `
+          <button type="button"
+            class="kech-listbox-option ${isSelected ? "selected" : ""} ${isManual ? "manual-option" : ""}"
+            data-value="${escapeHTML(opt.value)}">
+            <span>${escapeHTML(opt.textContent)}</span>
+            <i class="fa-solid fa-check check-icon"></i>
+          </button>
+        `;
+      }).join("");
+
+      wrapper.innerHTML = `
+        <button type="button" class="kech-listbox-trigger" aria-expanded="false">
+          <span class="kech-listbox-value">${escapeHTML(currentLabel)}</span>
+          <i class="fa-solid fa-chevron-down kech-listbox-chevron"></i>
+        </button>
+        <div class="kech-listbox-menu" role="listbox">${optionsMarkup}</div>
+      `;
+
+      const trigger = wrapper.querySelector(".kech-listbox-trigger");
+      const menu = wrapper.querySelector(".kech-listbox-menu");
+
+      trigger.addEventListener("click", e => {
+        e.stopPropagation();
+        const isOpen = wrapper.classList.contains("open");
+        closeAllListboxes(wrapper);
+        wrapper.classList.toggle("open", !isOpen);
+        trigger.setAttribute("aria-expanded", String(!isOpen));
+      });
+
+      menu.addEventListener("click", e => {
+        e.stopPropagation();
+        const optBtn = e.target.closest(".kech-listbox-option");
+        if (!optBtn) return;
+
+        const newVal = optBtn.getAttribute("data-value");
+        selectEl.value = newVal;
+        selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+
+        const chosenOpt = selectEl.options[selectEl.selectedIndex];
+        wrapper.querySelector(".kech-listbox-value").textContent = chosenOpt ? chosenOpt.textContent : "";
+
+        menu.querySelectorAll(".kech-listbox-option").forEach(btn => {
+          btn.classList.toggle("selected", btn.getAttribute("data-value") === newVal);
+        });
+
+        wrapper.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+
+        if (typeof onChangeCallback === "function") {
+          onChangeCallback();
+        }
+      });
+    }
+
+    function setListboxValueSilent(selectEl, value) {
+      if (!selectEl) return;
+      selectEl.value = value;
+      const wrapper = selectEl.nextElementSibling;
+      if (wrapper && wrapper.classList.contains("kech-listbox")) {
+        const chosenOpt = selectEl.options[selectEl.selectedIndex];
+        wrapper.querySelector(".kech-listbox-value").textContent = chosenOpt ? chosenOpt.textContent : "";
+        wrapper.querySelectorAll(".kech-listbox-option").forEach(btn => {
+          btn.classList.toggle("selected", btn.getAttribute("data-value") === value);
+        });
+      }
+    }
+
+    function closeAllListboxes(exceptEl = null) {
+      document.querySelectorAll(".kech-listbox.open").forEach(box => {
+        if (box !== exceptEl) {
+          box.classList.remove("open");
+          const trig = box.querySelector(".kech-listbox-trigger");
+          if (trig) trig.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    document.addEventListener("click", () => closeAllListboxes());
+
+    function bindManualSelect(selectEl, wrapEl, inputEl, onChangeCallback) {
+      if (!selectEl || !wrapEl || !inputEl) return;
+      selectEl.addEventListener("change", () => {
+        if (selectEl.value === MANUAL_VALUE) {
+          wrapEl.style.display = "block";
+          if (selectEl.hasAttribute("required")) {
+            inputEl.setAttribute("required", "required");
+          }
+          inputEl.focus();
+        } else {
+          wrapEl.style.display = "none";
+          inputEl.removeAttribute("required");
+        }
+        if (typeof onChangeCallback === "function") {
+          onChangeCallback();
+        }
+      });
+
+      inputEl.addEventListener("input", () => {
+        if (typeof onChangeCallback === "function") {
+          onChangeCallback();
+        }
+      });
+
+      syncStylizedListbox(selectEl, onChangeCallback);
+    }
+
+    function getSelectOrManualValue(selectEl, inputEl) {
+      if (!selectEl) return "";
+      if (selectEl.value === ALL_QUARTIERS_VALUE) return "";
+      if (selectEl.value === MANUAL_VALUE) {
+        return inputEl ? inputEl.value.trim() : "";
+      }
+      return selectEl.value;
+    }
+
+    function resetQuartierFilterToAll() {
+      const clientSel = document.getElementById("clientQuartierSelect");
+      const manualWrap = document.getElementById("clientQuartierManualWrap");
+      const manualInp = document.getElementById("clientQuartierManualInput");
+      if (manualWrap) manualWrap.style.display = "none";
+      if (manualInp) manualInp.value = "";
+      if (clientSel) {
+        setListboxValueSilent(clientSel, ALL_QUARTIERS_VALUE);
+      }
+      userLocation = {
+        mode: "all",
+        quartierName: "",
+        lat: null,
+        lng: null
+      };
+      document.getElementById("gpsStatusBadge").innerHTML =
+        `<i class="fa-solid fa-layer-group text-secondary me-1"></i>Tous les quartiers`;
+      renderDrivers();
+      renderQuartiersGrid();
+    }
+
+    function populateSelects() {
+      const clientSel = document.getElementById("clientQuartierSelect");
+      const regSel = document.getElementById("regQuartier");
+      const liveSel = document.getElementById("liveQuartierSelect");
+      const datalist = document.getElementById("marrakechQuartiersDatalist");
+
+      datalist.innerHTML = MARRAKECH_QUARTIERS.map(q =>
+        `<option value="${escapeHTML(q.name)}">${escapeHTML(q.ar)}</option>`
+      ).join("");
+
+      const baseQuartiersHtml = MARRAKECH_QUARTIERS.map(q =>
+        `<option value="${escapeHTML(q.name)}">${escapeHTML(q.name)} (${escapeHTML(q.ar)})</option>`
+      ).join("") + `<option value="${MANUAL_VALUE}">✏️ Autre / Saisie manuelle...</option>`;
+
+      clientSel.innerHTML =
+        `<option value="${ALL_QUARTIERS_VALUE}">🌍 Tous les quartiers (Marrakech)</option>` +
+        baseQuartiersHtml;
+
+      regSel.innerHTML = baseQuartiersHtml;
+      liveSel.innerHTML = MARRAKECH_QUARTIERS.map(q =>
+        `<option value="${escapeHTML(q.name)}">${escapeHTML(q.name)} (${escapeHTML(q.ar)})</option>`
+      ).join("");
+
+      clientSel.value = ALL_QUARTIERS_VALUE;
+    }
+
+    function getQuartierCoords(quartierName) {
+      const found = MARRAKECH_QUARTIERS.find(q =>
+        q.name.toLowerCase() === String(quartierName || "").toLowerCase()
+      );
+      return found ? { lat: found.lat, lng: found.lng } : null;
+    }
+
+    function matchesSelectedQuartier(driverQuartier, targetQuartier, isExactSelect) {
+      const dQ = String(driverQuartier || "").trim().toLowerCase();
+      const tQ = String(targetQuartier || "").trim().toLowerCase();
+      if (!tQ) return true;
+      if (isExactSelect) {
+        return dQ === tQ;
+      }
+      return dQ === tQ || dQ.includes(tQ);
+    }
+
+    function renderQuartiersGrid() {
+      const grid = document.getElementById("quartiersGrid");
+      grid.innerHTML = MARRAKECH_QUARTIERS.map(q => {
+        const count = drivers.filter(d => d.quartier.toLowerCase() === q.name.toLowerCase()).length;
+        const availCount = drivers.filter(d => d.quartier.toLowerCase() === q.name.toLowerCase() && d.available).length;
+        const isSelected = (userLocation.mode === "quartier" || userLocation.mode === "manual") &&
+          userLocation.quartierName.toLowerCase() === q.name.toLowerCase();
+        return `
+          <div class="col-6">
+            <div class="quartier-tile ${isSelected ? "selected" : ""}" data-quartier="${escapeHTML(q.name)}">
+              <div class="fw-bold text-dark small">${escapeHTML(q.name)}</div>
+              <div class="text-muted" style="font-size: 0.75rem;">${escapeHTML(q.ar)}</div>
+              <div class="mt-2 d-flex justify-content-center gap-1">
+                <span class="badge bg-dark">${count} Triporteur${count > 1 ? "s" : ""}</span>
+                ${availCount > 0 ? `<span class="badge bg-success">${availCount} Dispo</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDrivers() {
+      const container = document.getElementById("driversContainer");
+      const titleEl = document.getElementById("resultsSectionTitle");
+      const keyword = document.getElementById("searchKeyword").value.trim().toLowerCase();
+
+      const isQuartierFiltered = userLocation.mode === "quartier" || userLocation.mode === "manual";
+      const activeQuartierFilter = isQuartierFiltered ? userLocation.quartierName.trim() : "";
+
+      const quartierScopedDrivers = isQuartierFiltered
+        ? drivers.filter(d => matchesSelectedQuartier(d.quartier, activeQuartierFilter, userLocation.mode === "quartier"))
+        : drivers.slice();
+
+      document.getElementById("countAll").textContent = quartierScopedDrivers.length;
+
+      if (titleEl) {
+        if (isQuartierFiltered && activeQuartierFilter) {
+          titleEl.innerHTML = `<i class="fa-solid fa-location-dot text-danger me-1"></i>Quartier : ${escapeHTML(activeQuartierFilter)} (${quartierScopedDrivers.length})`;
+        } else {
+          titleEl.innerHTML = `<i class="fa-solid fa-truck-pickup text-warning me-1"></i>Triporteurs Marrakech (${quartierScopedDrivers.length})`;
+        }
+      }
+
+      const enriched = quartierScopedDrivers.map(driver => {
+        const qCoords = getQuartierCoords(driver.quartier);
+        let dist = null;
+
+        if (userLocation.mode === "gps" && userLocation.lat != null && userLocation.lng != null && qCoords) {
+          dist = calculateDistance(userLocation.lat, userLocation.lng, qCoords.lat, qCoords.lng);
+        } else if (isQuartierFiltered && activeQuartierFilter) {
+          dist = 0;
+        }
+
+        return { ...driver, distanceKm: dist };
+      });
+
+      const filtered = enriched.filter(d => {
+        if (currentFilter === "available" && !d.available) return false;
+        if (currentFilter !== "all" && currentFilter !== "available" && d.specialty !== currentFilter) return false;
+
+        if (keyword) {
+          const hay = `${d.name} ${d.quartier} ${d.specialty} ${d.vehicle} ${d.note || ""}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      const randomized = shuffleArray(filtered);
+
+      if (randomized.length === 0) {
+        if (isQuartierFiltered && quartierScopedDrivers.length === 0) {
+          const labelQuartier = activeQuartierFilter || "had l'quartier";
+          container.innerHTML = `
+            <div class="empty-filter-alert">
+              <div class="empty-filter-icon">
+                <i class="fa-solid fa-circle-info"></i>
+              </div>
+              <h6 class="fw-800 text-dark mb-1">Aucun transporteur disponible dans ce quartier</h6>
+              <p class="text-muted small mb-3">
+                Ma kayn hta triporteur m-sajjel daba f quartier <strong>${escapeHTML(labelQuartier)}</strong>.
+                T9der tchouf les triporteurs dyal les quartiers l'khrine f Marrakech.
+              </p>
+              <button type="button" class="btn btn-sm text-white fw-bold rounded-pill px-3 py-2 js-reset-quartier-filter" style="background: var(--kech-terracotta);">
+                <i class="fa-solid fa-globe me-1"></i>Afficher tous les quartiers
+              </button>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="empty-filter-alert">
+              <div class="empty-filter-icon">
+                <i class="fa-solid fa-truck-ramp-box"></i>
+              </div>
+              <h6 class="fw-800 text-dark mb-1">Aucun transporteur ne correspond aux filtres</h6>
+              <p class="text-muted small mb-3">
+                ${isQuartierFiltered && activeQuartierFilter
+                  ? `Kaynin transporteurs f <strong>${escapeHTML(activeQuartierFilter)}</strong>, walakin ma kayn hta wahed mtafeq m3a l'filtre aw l'kelma li ktebti.`
+                  : "Beddel l'filtre aw l'kelma li ktebti f la recherche."}
+              </p>
+              ${isQuartierFiltered ? `
+                <button type="button" class="btn btn-sm btn-outline-dark fw-bold rounded-pill px-3 py-2 js-reset-quartier-filter">
+                  <i class="fa-solid fa-rotate-left me-1"></i>Voir tous les quartiers
+                </button>
+              ` : ""}
+            </div>
+          `;
+        }
+        return;
+      }
+
+      container.innerHTML = randomized.map(d => {
+        const initials = d.name
+          .split(" ")
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(w => w[0].toUpperCase())
+          .join("") || "TK";
+
+        let distText = "Marrakech";
+        if (d.distanceKm !== null) {
+          distText = d.distanceKm < 0.4 ? "F l'quartier (< 400m)" : `~ ${d.distanceKm.toFixed(1)} km`;
+        }
+
+        const waNumber = formatMoroccanWhatsApp(d.phone);
+        const originLabel = (isQuartierFiltered && activeQuartierFilter) ? activeQuartierFilter : "Marrakech";
+        const waMsg = encodeURIComponent(
+          `Salam ${d.name}, lqitek f app Triporteur Kéch. Bghit triporteur men ${originLabel} (Tarif : À négocier). Wach disponible ?`
+        );
+
+        return `
+          <div class="driver-card">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="driver-avatar">
+                ${escapeHTML(initials)}
+                <span class="status-dot ${d.available ? "status-online" : "status-busy"}"></span>
+              </div>
+
+              <div class="flex-grow-1 min-w-0">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                  <h6 class="fw-bold mb-0 text-truncate">${escapeHTML(d.name)}</h6>
+                  <span class="badge ${d.available ? "bg-success-subtle text-success border border-success-subtle" : "bg-danger-subtle text-danger"} rounded-pill">
+                    ${d.available ? "Disponible" : "Occupé"}
+                  </span>
+                </div>
+
+                <div class="small text-muted fw-semibold mt-1">
+                  <i class="fa-solid fa-location-dot text-danger me-1"></i>${escapeHTML(d.quartier)}
+                </div>
+
+                <div class="d-flex flex-wrap gap-1 mt-2">
+                  <span class="distance-badge">
+                    <i class="fa-solid fa-route"></i>${escapeHTML(distText)}
+                  </span>
+                  <span class="tag-badge">
+                    <i class="fa-solid fa-truck-pickup"></i>${escapeHTML(d.vehicle)}
+                  </span>
+                  <span class="tag-badge">
+                    <i class="fa-solid fa-box"></i>${escapeHTML(d.specialty)}
+                  </span>
+                  <span class="nego-badge">
+                    <i class="fa-solid fa-handshake"></i>Prix : À négocier
+                  </span>
+                </div>
+
+                ${d.note ? `<div class="small text-muted mt-2 fst-italic">"${escapeHTML(d.note)}"</div>` : ""}
+              </div>
+            </div>
+
+            <div class="action-grid">
+              <a href="tel:${escapeHTML(d.phone)}" class="btn-action-call">
+                <i class="fa-solid fa-phone text-dark"></i>Appeler
+              </a>
+              <a href="https://wa.me/${waNumber}?text=${waMsg}" target="_blank" rel="noopener" class="btn-action-wa">
+                <i class="fa-brands fa-whatsapp fs-6"></i>WhatsApp
+              </a>
+              <button type="button" class="btn-action-book js-book-btn" data-driver-id="${escapeHTML(d.id)}">
+                <i class="fa-solid fa-paper-plane"></i>Commander
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openBookingModal(driverId) {
+      const driver = drivers.find(d => d.id === driverId);
+      if (!driver) return;
+
+      const defaultDepart = userLocation.quartierName || driver.quartier || "Guéliz";
+      const quartierOptions = MARRAKECH_QUARTIERS.map(q =>
+        `<option value="${escapeHTML(q.name)}" ${q.name === defaultDepart ? "selected" : ""}>${escapeHTML(q.name)}</option>`
+      ).join("") + `<option value="${MANUAL_VALUE}">✏️ Autre / Saisie manuelle...</option>`;
+
+      const destOptions = MARRAKECH_QUARTIERS.map(q =>
+        `<option value="${escapeHTML(q.name)}">${escapeHTML(q.name)}</option>`
+      ).join("") + `<option value="${MANUAL_VALUE}">✏️ Autre / Saisie manuelle...</option>`;
+
+      Swal.fire({
+        title: `<span style="font-size:1.15rem;font-weight:800;">Commander ${escapeHTML(driver.name)}</span>`,
+        html: `
+          <div class="text-start small">
+            <div class="p-2 rounded-3 mb-3 d-flex justify-content-between align-items-center" style="background:#f8f4ef;">
+              <span><i class="fa-solid fa-location-dot text-danger me-1"></i>Station : <strong>${escapeHTML(driver.quartier)}</strong></span>
+              <span class="badge bg-success-subtle text-success border border-success-subtle">Prix : À négocier</span>
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Votre Nom :</label>
+              <input type="text" id="swalClientName" class="form-control form-control-sm" placeholder="Smiytk (Optionnel)">
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Point de départ (Mnine) :</label>
+              <select id="swalDep" class="native-select-hidden">${quartierOptions}</select>
+              <input type="text" id="swalDepManual" class="form-control form-control-sm mt-1" style="display:none;" placeholder="Saisir quartier de départ...">
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Destination (Fin ghadi) :</label>
+              <select id="swalDest" class="native-select-hidden">${destOptions}</select>
+              <input type="text" id="swalDestManual" class="form-control form-control-sm mt-1" style="display:none;" placeholder="Saisir destination...">
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Type de marchandise (Sla3 / R7il) :</label>
+              <select id="swalCargo" class="native-select-hidden">
+                <option value="R7il / Meubles">R7il / Meubles</option>
+                <option value="Sla3 / Marchandise">Sla3 / Marchandise</option>
+                <option value="Bni / Matériaux">Bni / Matériaux</option>
+                <option value="Colis / Livraison rapide">Colis / Livraison rapide</option>
+                <option value="${MANUAL_VALUE}">✏️ Autre / Saisie manuelle...</option>
+              </select>
+              <input type="text" id="swalCargoManual" class="form-control form-control-sm mt-1" style="display:none;" placeholder="Préciser la marchandise...">
+            </div>
+
+            <div class="mb-1">
+              <label class="fw-bold mb-1">Votre Téléphone :</label>
+              <input type="tel" id="swalClientPhone" class="form-control form-control-sm" placeholder="Ex: 0600000000">
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-brands fa-whatsapp me-1"></i> Envoyer sur WhatsApp',
+        cancelButtonText: 'Annuler',
+        confirmButtonColor: '#25D366',
+        didOpen: () => {
+          const bindSwalToggle = (selId, inpId) => {
+            const sel = document.getElementById(selId);
+            const inp = document.getElementById(inpId);
+            sel.addEventListener("change", () => {
+              if (sel.value === MANUAL_VALUE) {
+                inp.style.display = "block";
+                inp.focus();
+              } else {
+                inp.style.display = "none";
+              }
+            });
+            syncStylizedListbox(sel);
+          };
+          bindSwalToggle("swalDep", "swalDepManual");
+          bindSwalToggle("swalDest", "swalDestManual");
+          bindSwalToggle("swalCargo", "swalCargoManual");
+        },
+        preConfirm: () => {
+          const clientName = document.getElementById("swalClientName").value.trim();
+          const depSel = document.getElementById("swalDep").value;
+          const dep = depSel === MANUAL_VALUE
+            ? document.getElementById("swalDepManual").value.trim()
+            : depSel;
+
+          const destSel = document.getElementById("swalDest").value;
+          const dest = destSel === MANUAL_VALUE
+            ? document.getElementById("swalDestManual").value.trim()
+            : destSel;
+
+          const cargoSel = document.getElementById("swalCargo").value;
+          const cargo = cargoSel === MANUAL_VALUE
+            ? document.getElementById("swalCargoManual").value.trim()
+            : cargoSel;
+
+          const clientPhone = document.getElementById("swalClientPhone").value.trim();
+
+          if (!dep) {
+            Swal.showValidationMessage("Kteb point de départ (Mnine)");
+            return false;
+          }
+          if (!dest) {
+            Swal.showValidationMessage("Kteb destination (Fin ghadi)");
+            return false;
+          }
+          if (!cargo) {
+            Swal.showValidationMessage("Kteb type de marchandise");
+            return false;
+          }
+
+          return { clientName, dep, dest, cargo, clientPhone };
+        }
+      }).then(result => {
+        if (result.isConfirmed) {
+          const { clientName, dep, dest, cargo, clientPhone } = result.value;
+
+          const newDemande = {
+            id: "dem_" + Date.now(),
+            type: "Demande Triporteur",
+            clientName: clientName || "Client Marrakech",
+            clientPhone: clientPhone || "Non précisé",
+            target: `${driver.name} (${dep} → ${dest})`,
+            message: `${cargo} — Prix : À négocier`,
+            status: "Nouvelle",
+            createdAt: new Date().toLocaleString("fr-MA")
+          };
+
+          demandes.unshift(newDemande);
+          saveDemandesLocal();
+          pushRemote("addDemande", { demande: newDemande });
+          if (isAdminAuthenticated) renderAdminDemandes();
+
+          const waNum = formatMoroccanWhatsApp(driver.phone);
+          const text = encodeURIComponent(
+            `Salam ${driver.name} (Triporteur Kéch) 🚚\n` +
+            (clientName ? `• Client : ${clientName}\n` : "") +
+            `• Départ : ${dep}\n` +
+            `• Destination : ${dest}\n` +
+            `• Charge : ${cargo}\n` +
+            `• Prix : À négocier\n` +
+            (clientPhone ? `• Mon Tél : ${clientPhone}\n` : "") +
+            `Wach t9der tji daba ?`
+          );
+          window.open(`https://wa.me/${waNum}?text=${text}`, "_blank");
+        }
+      });
+    }
+
+    function openReclamationModal() {
+      const driverChoices = drivers.map(d =>
+        `<option value="${escapeHTML(d.name + " (" + d.quartier + ")")}">${escapeHTML(d.name)} — ${escapeHTML(d.quartier)}</option>`
+      ).join("") + `<option value="${MANUAL_VALUE}">✏️ Autre / Saisie manuelle...</option>`;
+
+      Swal.fire({
+        title: `<span style="font-size:1.1rem;font-weight:800;"><i class="fa-brands fa-whatsapp text-success me-1"></i>Réclamation Admin</span>`,
+        html: `
+          <div class="text-start small">
+            <div class="p-2 rounded-3 mb-2 border" style="background:#fffaf4;">
+              Envoi direct WhatsApp vers l'Admin : <strong>+212 608 975 435</strong>
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Nom du Client *</label>
+              <input type="text" id="recClientName" class="form-control form-control-sm" placeholder="Smiytk o l'kniya...">
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Téléphone du Client *</label>
+              <input type="tel" id="recClientPhone" class="form-control form-control-sm" placeholder="Ex: 0600000000">
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Quartier du Client *</label>
+              <input type="text" id="recClientQuartier" list="marrakechQuartiersDatalist" class="form-control form-control-sm" placeholder="Ex: Guéliz, M'hamid..." value="${escapeHTML(userLocation.quartierName || "")}">
+            </div>
+
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Chauffeur / Sujet concerné :</label>
+              <select id="recSubjectSelect" class="native-select-hidden">${driverChoices}</select>
+              <input type="text" id="recSubjectManual" class="form-control form-control-sm mt-1" style="display:none;" placeholder="Préciser le sujet ou chauffeur...">
+            </div>
+
+            <div class="mb-1">
+              <label class="fw-bold mb-1">Détails de la réclamation *</label>
+              <textarea id="recMessage" class="form-control form-control-sm" rows="3" placeholder="Kteb hna chno wqe3 b woudouh..."></textarea>
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-brands fa-whatsapp me-1"></i> Envoyer à l\'Admin',
+        cancelButtonText: 'Annuler',
+        confirmButtonColor: '#25D366',
+        didOpen: () => {
+          const sel = document.getElementById("recSubjectSelect");
+          const inp = document.getElementById("recSubjectManual");
+          sel.addEventListener("change", () => {
+            inp.style.display = sel.value === MANUAL_VALUE ? "block" : "none";
+            if (sel.value === MANUAL_VALUE) inp.focus();
+          });
+          syncStylizedListbox(sel);
+        },
+        preConfirm: () => {
+          const clientName = document.getElementById("recClientName").value.trim();
+          const clientPhone = document.getElementById("recClientPhone").value.trim();
+          const clientQuartier = document.getElementById("recClientQuartier").value.trim();
+          const subjSel = document.getElementById("recSubjectSelect").value;
+          const subject = subjSel === MANUAL_VALUE
+            ? document.getElementById("recSubjectManual").value.trim()
+            : subjSel;
+          const message = document.getElementById("recMessage").value.trim();
+
+          if (!clientName) {
+            Swal.showValidationMessage("Kteb smitk (Nom du client)");
+            return false;
+          }
+          if (!clientPhone) {
+            Swal.showValidationMessage("Kteb numéro téléphone dyalk");
+            return false;
+          }
+          if (!message) {
+            Swal.showValidationMessage("Kteb texte dyal réclamation");
+            return false;
+          }
+
+          return {
+            clientName,
+            clientPhone,
+            clientQuartier: clientQuartier || "Marrakech",
+            subject: subject || "Réclamation générale",
+            message
+          };
+        }
+      }).then(res => {
+        if (res.isConfirmed) {
+          const data = res.value;
+
+          const newRec = {
+            id: "rec_" + Date.now(),
+            type: "Réclamation",
+            clientName: data.clientName,
+            clientPhone: data.clientPhone,
+            target: `${data.subject} (${data.clientQuartier})`,
+            message: data.message,
+            status: "Nouvelle",
+            createdAt: new Date().toLocaleString("fr-MA")
+          };
+
+          demandes.unshift(newRec);
+          saveDemandesLocal();
+          pushRemote("addDemande", { demande: newRec });
+          if (isAdminAuthenticated) renderAdminDemandes();
+
+          const waText = encodeURIComponent(
+            `🚨 *RÉCLAMATION - TRIPORTEUR KÉCH (MARRAKECH)* 🚨\n` +
+            `• *Client :* ${data.clientName}\n` +
+            `• *Téléphone :* ${data.clientPhone}\n` +
+            `• *Quartier :* ${data.clientQuartier}\n` +
+            `• *Sujet / Chauffeur :* ${data.subject}\n` +
+            `• *Message :* ${data.message}`
+          );
+          window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waText}`, "_blank");
+        }
+      });
+    }
+
+    function promptAdminAccess(onSuccess) {
+      if (isAdminAuthenticated) {
+        if (typeof onSuccess === "function") onSuccess();
+        return;
+      }
+
+      Swal.fire({
+        title: '<i class="fa-solid fa-lock text-danger me-1"></i> Espace Admin',
+        html: '<p class="small text-muted mb-2">Entrez le mot de passe administrateur pour accéder au contrôle total.</p>',
+        input: "password",
+        inputPlaceholder: "Mot de passe Admin...",
+        inputAttributes: {
+          autocapitalize: "off",
+          autocorrect: "off"
+        },
+        showCancelButton: true,
+        confirmButtonText: "Déverrouiller",
+        cancelButtonText: "Annuler",
+        confirmButtonColor: "#C84B31",
+        preConfirm: val => {
+          if (val !== ADMIN_PASSWORD) {
+            Swal.showValidationMessage("Mot de passe incorrect !");
+            return false;
+          }
+          return true;
+        }
+      }).then(res => {
+        if (res.isConfirmed) {
+          isAdminAuthenticated = true;
+          updateAdminFooterBadge();
+          renderAdminDrivers();
+          renderAdminDemandes();
+          if (typeof onSuccess === "function") onSuccess();
+        }
+      });
+    }
+
+    function updateAdminFooterBadge() {
+      const btn = document.getElementById("footerAdminBtn");
+      const label = document.getElementById("footerAdminLabel");
+      if (!btn || !label) return;
+      if (isAdminAuthenticated) {
+        btn.classList.add("admin-unlocked");
+        label.textContent = "Admin OK";
+      } else {
+        btn.classList.remove("admin-unlocked");
+        label.textContent = "Admin";
+      }
+    }
+
+    function showView(targetId) {
+      closeAllListboxes();
+      document.querySelectorAll(".nav-tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.target === targetId);
+      });
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === targetId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAdminDrivers() {
+      const listEl = document.getElementById("adminDriversList");
+      document.getElementById("adminDriversCount").textContent = drivers.length;
+
+      if (drivers.length === 0) {
+        listEl.innerHTML = `<div class="text-center bg-white rounded-4 p-4 border small text-muted">Aucun transporteur enregistré.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = drivers.map(d => `
+        <div class="admin-item-card">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <div class="fw-bold">${escapeHTML(d.name)} <span class="badge ${d.available ? "bg-success" : "bg-danger"} ms-1">${d.available ? "Dispo" : "Occupé"}</span></div>
+              <div class="small text-muted"><i class="fa-solid fa-phone me-1"></i>${escapeHTML(d.phone)} • <i class="fa-solid fa-key text-warning me-1"></i>MDP: <strong>${escapeHTML(d.password || d.phone)}</strong></div>
+              <div class="small text-muted"><i class="fa-solid fa-location-dot text-danger me-1"></i>${escapeHTML(d.quartier)}</div>
+              <div class="small fw-semibold mt-1">${escapeHTML(d.vehicle)} — ${escapeHTML(d.specialty)}</div>
+            </div>
+            <div class="d-flex gap-1 flex-shrink-0">
+              <button type="button" class="btn btn-sm btn-outline-success js-adm-toggle-drv" data-id="${escapeHTML(d.id)}" title="Changer statut">
+                <i class="fa-solid fa-power-off"></i>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-primary js-adm-edit-drv" data-id="${escapeHTML(d.id)}" title="Modifier">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-danger js-adm-del-drv" data-id="${escapeHTML(d.id)}" title="Supprimer">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openAdminEditDriver(driverId) {
+      const d = drivers.find(item => item.id === driverId);
+      if (!d) return;
+
+      Swal.fire({
+        title: "Modifier Transporteur",
+        html: `
+          <div class="text-start small">
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Nom complet :</label>
+              <input type="text" id="editDrvName" class="form-control form-control-sm" value="${escapeHTML(d.name)}">
+            </div>
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Téléphone :</label>
+              <input type="tel" id="editDrvPhone" class="form-control form-control-sm" value="${escapeHTML(d.phone)}">
+            </div>
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Mot de passe du chauffeur :</label>
+              <input type="text" id="editDrvPassword" class="form-control form-control-sm" value="${escapeHTML(d.password || d.phone)}">
+            </div>
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Quartier :</label>
+              <input type="text" id="editDrvQuartier" list="marrakechQuartiersDatalist" class="form-control form-control-sm" value="${escapeHTML(d.quartier)}">
+            </div>
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Type Triporteur :</label>
+              <input type="text" id="editDrvVehicle" class="form-control form-control-sm" value="${escapeHTML(d.vehicle)}">
+            </div>
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Spécialité :</label>
+              <input type="text" id="editDrvSpecialty" class="form-control form-control-sm" value="${escapeHTML(d.specialty)}">
+            </div>
+            <div class="mb-1">
+              <label class="fw-bold mb-1">Note :</label>
+              <input type="text" id="editDrvNote" class="form-control form-control-sm" value="${escapeHTML(d.note || "")}">
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: "Enregistrer",
+        cancelButtonText: "Annuler",
+        confirmButtonColor: "#C84B31",
+        preConfirm: () => {
+          const name = document.getElementById("editDrvName").value.trim();
+          const phone = document.getElementById("editDrvPhone").value.trim();
+          const password = document.getElementById("editDrvPassword").value.trim();
+          const quartier = document.getElementById("editDrvQuartier").value.trim();
+          const vehicle = document.getElementById("editDrvVehicle").value.trim();
+          const specialty = document.getElementById("editDrvSpecialty").value.trim();
+          const note = document.getElementById("editDrvNote").value.trim();
+
+          if (!name || !phone || !password || !quartier) {
+            Swal.showValidationMessage("Nom, téléphone, mot de passe et quartier sont obligatoires.");
+            return false;
+          }
+          return { name, phone, password, quartier, vehicle, specialty, note };
+        }
+      }).then(res => {
+        if (res.isConfirmed) {
+          Object.assign(d, res.value);
+          saveDriversLocal();
+          pushRemote("updateDriver", { driver: d });
+          refreshAuthenticatedDriverUI();
+          renderDrivers();
+          renderQuartiersGrid();
+          renderAdminDrivers();
+          Swal.fire("Modifié !", "Les informations du transporteur ont été mises à jour.", "success");
+        }
+      });
+    }
+
+    function renderAdminDemandes() {
+      const listEl = document.getElementById("adminDemandesList");
+      document.getElementById("adminDemandesCount").textContent = demandes.length;
+
+      if (demandes.length === 0) {
+        listEl.innerHTML = `<div class="text-center bg-white rounded-4 p-4 border small text-muted">Aucune demande ou réclamation enregistrée.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = demandes.map(item => {
+        const isRec = item.type === "Réclamation";
+        const isDone = item.status === "Traitée";
+        return `
+          <div class="admin-item-card">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <span class="badge ${isRec ? "bg-danger" : "bg-primary"} me-1">${escapeHTML(item.type)}</span>
+                <span class="badge ${isDone ? "bg-success" : "bg-warning text-dark"}">${escapeHTML(item.status)}</span>
+                <div class="fw-bold mt-1">${escapeHTML(item.clientName)} <span class="text-muted small fw-normal">(${escapeHTML(item.clientPhone)})</span></div>
+                <div class="small text-muted">${escapeHTML(item.target || "")} • ${escapeHTML(item.createdAt || "")}</div>
+                <div class="small mt-1 fw-semibold">${escapeHTML(item.message)}</div>
+              </div>
+              <div class="d-flex gap-1 flex-shrink-0">
+                <button type="button" class="btn btn-sm btn-outline-success js-adm-status-dem" data-id="${escapeHTML(item.id)}" title="Marquer Traitée / Nouvelle">
+                  <i class="fa-solid fa-check"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary js-adm-edit-dem" data-id="${escapeHTML(item.id)}" title="Modifier">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger js-adm-del-dem" data-id="${escapeHTML(item.id)}" title="Supprimer">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openAdminEditDemande(demId) {
+      const item = demandes.find(d => d.id === demId);
+      if (!item) return;
+
+      Swal.fire({
+        title: "Modifier Demande / Réclamation",
+        html: `
+          <div class="text-start small">
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Client :</label>
+              <input type="text" id="editDemClient" class="form-control form-control-sm" value="${escapeHTML(item.clientName)}">
+            </div>
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Téléphone :</label>
+              <input type="tel" id="editDemPhone" class="form-control form-control-sm" value="${escapeHTML(item.clientPhone)}">
+            </div>
+            <div class="mb-2">
+              <label class="fw-bold mb-1">Sujet / Trajet :</label>
+              <input type="text" id="editDemTarget" class="form-control form-control-sm" value="${escapeHTML(item.target || "")}">
+            </div>
+            <div class="mb-1">
+              <label class="fw-bold mb-1">Message / Détails :</label>
+              <textarea id="editDemMsg" class="form-control form-control-sm" rows="3">${escapeHTML(item.message)}</textarea>
+            </div>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: "Enregistrer",
+        cancelButtonText: "Annuler",
+        confirmButtonColor: "#C84B31",
+        preConfirm: () => {
+          const clientName = document.getElementById("editDemClient").value.trim();
+          const clientPhone = document.getElementById("editDemPhone").value.trim();
+          const target = document.getElementById("editDemTarget").value.trim();
+          const message = document.getElementById("editDemMsg").value.trim();
+          if (!clientName || !message) {
+            Swal.showValidationMessage("Client et message requis.");
+            return false;
+          }
+          return { clientName, clientPhone, target, message };
+        }
+      }).then(res => {
+        if (res.isConfirmed) {
+          Object.assign(item, res.value);
+          saveDemandesLocal();
+          pushRemote("updateDemande", { demande: item });
+          renderAdminDemandes();
+          Swal.fire("Mis à jour !", "Demande modifiée avec succès.", "success");
+        }
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      drivers = loadDriversFromStorage();
+      demandes = loadDemandesFromStorage();
+
+      try {
+        const savedAuthId = sessionStorage.getItem(AUTH_DRIVER_SESSION_KEY);
+        if (savedAuthId && drivers.some(d => d.id === savedAuthId)) {
+          authenticatedDriverId = savedAuthId;
+        }
+      } catch (e) {}
+
+      populateSelects();
+      refreshAuthenticatedDriverUI();
+      renderDrivers();
+      renderQuartiersGrid();
+
+      if (isRemoteConfigured()) {
+        pullRemote();
+      }
+
+      // Show/hide password toggle buttons
+      document.addEventListener("click", e => {
+        const eyeBtn = e.target.closest(".js-toggle-pwd");
+        if (!eyeBtn) return;
+        const targetId = eyeBtn.getAttribute("data-target");
+        const input = document.getElementById(targetId);
+        if (!input) return;
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        eyeBtn.innerHTML = isHidden
+          ? '<i class="fa-solid fa-eye-slash"></i>'
+          : '<i class="fa-solid fa-eye"></i>';
+      });
+
+      syncStylizedListbox(document.getElementById("admDemType"));
+
+      syncStylizedListbox(document.getElementById("liveQuartierSelect"), () => {
+        const chosen = document.getElementById("liveQuartierSelect").value;
+        document.getElementById("liveQuartierInput").value = chosen;
+      });
+
+      document.getElementById("liveQuartierInput").addEventListener("input", e => {
+        const typed = e.target.value.trim().toLowerCase();
+        if (!typed) return;
+        const match = MARRAKECH_QUARTIERS.find(
+          q => q.name.toLowerCase() === typed || q.name.toLowerCase().startsWith(typed)
+        );
+        if (match) {
+          setListboxValueSilent(document.getElementById("liveQuartierSelect"), match.name);
+        }
+      });
+
+      // Driver Login Form (Identifiant = Smiya, Mot de passe = Mot de passe choisi par le chauffeur)
+      document.getElementById("driverLoginForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const enteredName = normalizeName(document.getElementById("loginDriverName").value);
+        const enteredPass = document.getElementById("loginDriverPassword").value.trim();
+
+        if (!enteredName || !enteredPass) {
+          Swal.fire("Champs requis", "Kteb smiytek o mot de passe dyalk.", "warning");
+          return;
+        }
+
+        const matchedDriver = drivers.find(d =>
+          normalizeName(d.name) === enteredName && verifyDriverPassword(d, enteredPass)
+        );
+
+        if (!matchedDriver) {
+          Swal.fire({
+            icon: "error",
+            title: "Connexion refusée",
+            text: "Smiya aw mot de passe ghalat. T2ekked men l'ma3loumat li tsjelti bihom.",
+            confirmButtonColor: "#C84B31"
+          });
+          return;
+        }
+
+        setAuthenticatedDriverSession(matchedDriver.id);
+        e.target.reset();
+
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "success",
+          title: `Marhba ${matchedDriver.name} !`,
+          showConfirmButton: false,
+          timer: 2000
+        });
+      });
+
+      // Driver Logout
+      document.getElementById("btnDriverLogout").addEventListener("click", () => {
+        setAuthenticatedDriverSession(null);
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "info",
+          title: "Déconnecté",
+          showConfirmButton: false,
+          timer: 1500
+        });
+      });
+
+      // Driver Change Password
+      document.getElementById("btnChangeDriverPassword").addEventListener("click", () => {
+        const driver = getAuthenticatedDriver();
+        if (!driver) {
+          Swal.fire("Non connecté", "Dkhel l'compte dyalk awlan.", "warning");
+          return;
+        }
+
+        const newPwd = document.getElementById("newDriverPassword").value.trim();
+        const confirmPwd = document.getElementById("confirmNewDriverPassword").value.trim();
+
+        if (newPwd.length < 4) {
+          Swal.fire("Mot de passe court", "Khtar mot de passe fih 3la l'aqal 4 caractères.", "warning");
+          return;
+        }
+        if (newPwd !== confirmPwd) {
+          Swal.fire("Erreur", "Les deux mots de passe ma mtabqinch.", "error");
+          return;
+        }
+
+        driver.password = newPwd;
+        saveDriversLocal();
+        pushRemote("updateDriver", { driver });
+        if (isAdminAuthenticated) renderAdminDrivers();
+
+        document.getElementById("newDriverPassword").value = "";
+        document.getElementById("confirmNewDriverPassword").value = "";
+
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "success",
+          title: "Mot de passe modifié b najah !",
+          showConfirmButton: false,
+          timer: 2000
+        });
+      });
+
+      document.getElementById("btnOpenReclamation").addEventListener("click", openReclamationModal);
+
+      document.getElementById("btnLockAdmin").addEventListener("click", () => {
+        isAdminAuthenticated = false;
+        updateAdminFooterBadge();
+        showView("view-search");
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "info",
+          title: "Espace Admin verrouillé",
+          showConfirmButton: false,
+          timer: 1600
+        });
+      });
+
+      document.getElementById("adminTabDrivers").addEventListener("click", () => {
+        document.getElementById("adminTabDrivers").classList.replace("btn-outline-dark", "btn-dark");
+        document.getElementById("adminTabDemandes").classList.replace("btn-dark", "btn-outline-dark");
+        document.getElementById("adminDriversPanel").style.display = "block";
+        document.getElementById("adminDemandesPanel").style.display = "none";
+      });
+
+      document.getElementById("adminTabDemandes").addEventListener("click", () => {
+        document.getElementById("adminTabDemandes").classList.replace("btn-outline-dark", "btn-dark");
+        document.getElementById("adminTabDrivers").classList.replace("btn-dark", "btn-outline-dark");
+        document.getElementById("adminDemandesPanel").style.display = "block";
+        document.getElementById("adminDriversPanel").style.display = "none";
+      });
+
+      document.getElementById("adminAddDriverForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!isAdminAuthenticated) return;
+        const name = document.getElementById("admDrvName").value.trim();
+        const phone = document.getElementById("admDrvPhone").value.trim();
+        const password = document.getElementById("admDrvPassword").value.trim();
+        const quartier = document.getElementById("admDrvQuartier").value.trim();
+        const vehicle = document.getElementById("admDrvVehicle").value.trim() || "Docker 150cc";
+        const specialty = document.getElementById("admDrvSpecialty").value.trim() || "R7il / Meubles";
+
+        if (!name || !phone || !password || !quartier) return;
+
+        const newDrv = {
+          id: "drv_" + Date.now(),
+          name,
+          phone,
+          password,
+          quartier,
+          vehicle,
+          specialty,
+          available: true,
+          rating: 5.0,
+          trips: 1,
+          note: "Ajouté par l'Admin"
+        };
+
+        drivers.unshift(newDrv);
+        saveDriversLocal();
+        pushRemote("addDriver", { driver: newDrv });
+        refreshAuthenticatedDriverUI();
+        renderDrivers();
+        renderQuartiersGrid();
+        renderAdminDrivers();
+        e.target.reset();
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Transporteur ajouté", showConfirmButton: false, timer: 1600 });
+      });
+
+      document.getElementById("btnResetDefaultDrivers").addEventListener("click", () => {
+        if (!isAdminAuthenticated) return;
+        Swal.fire({
+          title: "Réinitialiser la liste ?",
+          text: "Cela restaurera les transporteurs par défaut de Marrakech.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonText: "Oui, réinitialiser",
+          cancelButtonText: "Annuler",
+          confirmButtonColor: "#C84B31"
+        }).then(res => {
+          if (res.isConfirmed) {
+            drivers = JSON.parse(JSON.stringify(DEFAULT_DRIVERS));
+            saveDriversLocal();
+            pushRemote("resetDrivers", { drivers });
+            setAuthenticatedDriverSession(null);
+            renderDrivers();
+            renderQuartiersGrid();
+            renderAdminDrivers();
+            Swal.fire("Réinitialisé !", "Liste restaurée.", "success");
+          }
+        });
+      });
+
+      document.getElementById("adminDriversList").addEventListener("click", e => {
+        if (!isAdminAuthenticated) return;
+        const toggleBtn = e.target.closest(".js-adm-toggle-drv");
+        const editBtn = e.target.closest(".js-adm-edit-drv");
+        const delBtn = e.target.closest(".js-adm-del-drv");
+
+        if (toggleBtn) {
+          const drv = drivers.find(d => d.id === toggleBtn.dataset.id);
+          if (drv) {
+            drv.available = !drv.available;
+            saveDriversLocal();
+            pushRemote("updateDriver", { driver: drv });
+            refreshAuthenticatedDriverUI();
+            renderDrivers();
+            renderQuartiersGrid();
+            renderAdminDrivers();
+          }
+        } else if (editBtn) {
+          openAdminEditDriver(editBtn.dataset.id);
+        } else if (delBtn) {
+          const id = delBtn.dataset.id;
+          Swal.fire({
+            title: "Supprimer ce transporteur ?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Supprimer",
+            cancelButtonText: "Annuler",
+            confirmButtonColor: "#dc3545"
+          }).then(res => {
+            if (res.isConfirmed) {
+              drivers = drivers.filter(d => d.id !== id);
+              saveDriversLocal();
+              pushRemote("deleteDriver", { id });
+              if (authenticatedDriverId === id) {
+                setAuthenticatedDriverSession(null);
+              }
+              renderDrivers();
+              renderQuartiersGrid();
+              renderAdminDrivers();
+            }
+          });
+        }
+      });
+
+      document.getElementById("adminAddDemandeForm").addEventListener("submit", e => {
+        e.preventDefault();
+        if (!isAdminAuthenticated) return;
+        const clientName = document.getElementById("admDemClient").value.trim();
+        const clientPhone = document.getElementById("admDemPhone").value.trim();
+        const type = document.getElementById("admDemType").value;
+        const target = document.getElementById("admDemTarget").value.trim();
+        const message = document.getElementById("admDemDesc").value.trim();
+
+        if (!clientName || !clientPhone || !message) return;
+
+        const newDem = {
+          id: "dem_" + Date.now(),
+          type,
+          clientName,
+          clientPhone,
+          target: target || "Marrakech",
+          message,
+          status: "Nouvelle",
+          createdAt: new Date().toLocaleString("fr-MA")
+        };
+
+        demandes.unshift(newDem);
+        saveDemandesLocal();
+        pushRemote("addDemande", { demande: newDem });
+        renderAdminDemandes();
+        e.target.reset();
+        Swal.fire({ toast: true, position: "top-end", icon: "success", title: "Demande ajoutée", showConfirmButton: false, timer: 1600 });
+      });
+
+      document.getElementById("btnClearAllDemandes").addEventListener("click", () => {
+        if (!isAdminAuthenticated) return;
+        Swal.fire({
+          title: "Tout supprimer ?",
+          text: "Toutes les demandes et réclamations seront supprimées.",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonText: "Tout supprimer",
+          cancelButtonText: "Annuler",
+          confirmButtonColor: "#dc3545"
+        }).then(res => {
+          if (res.isConfirmed) {
+            demandes = [];
+            saveDemandesLocal();
+            pushRemote("clearDemandes");
+            renderAdminDemandes();
+          }
+        });
+      });
+
+      document.getElementById("adminDemandesList").addEventListener("click", e => {
+        if (!isAdminAuthenticated) return;
+        const statusBtn = e.target.closest(".js-adm-status-dem");
+        const editBtn = e.target.closest(".js-adm-edit-dem");
+        const delBtn = e.target.closest(".js-adm-del-dem");
+
+        if (statusBtn) {
+          const item = demandes.find(d => d.id === statusBtn.dataset.id);
+          if (item) {
+            item.status = item.status === "Traitée" ? "Nouvelle" : "Traitée";
+            saveDemandesLocal();
+            pushRemote("updateDemande", { demande: item });
+            renderAdminDemandes();
+          }
+        } else if (editBtn) {
+          openAdminEditDemande(editBtn.dataset.id);
+        } else if (delBtn) {
+          const id = delBtn.dataset.id;
+          demandes = demandes.filter(d => d.id !== id);
+          saveDemandesLocal();
+          pushRemote("deleteDemande", { id });
+          renderAdminDemandes();
+        }
+      });
+
+      document.getElementById("btnShuffleList").addEventListener("click", () => {
+        renderDrivers();
+      });
+
+      bindManualSelect(
+        document.getElementById("clientQuartierSelect"),
+        document.getElementById("clientQuartierManualWrap"),
+        document.getElementById("clientQuartierManualInput"),
+        () => {
+          const sel = document.getElementById("clientQuartierSelect");
+          const inp = document.getElementById("clientQuartierManualInput");
+
+          if (sel.value === ALL_QUARTIERS_VALUE) {
+            userLocation = {
+              mode: "all",
+              quartierName: "",
+              lat: null,
+              lng: null
+            };
+            document.getElementById("gpsStatusBadge").innerHTML =
+              `<i class="fa-solid fa-layer-group text-secondary me-1"></i>Tous les quartiers`;
+            renderDrivers();
+            renderQuartiersGrid();
+            return;
+          }
+
+          const chosen = getSelectOrManualValue(sel, inp);
+          const coords = getQuartierCoords(chosen);
+
+          userLocation = {
+            mode: sel.value === MANUAL_VALUE ? "manual" : "quartier",
+            quartierName: chosen,
+            lat: coords ? coords.lat : null,
+            lng: coords ? coords.lng : null
+          };
+
+          document.getElementById("gpsStatusBadge").innerHTML = chosen
+            ? `<i class="fa-solid fa-location-dot text-danger me-1"></i>${escapeHTML(chosen)}`
+            : `<i class="fa-solid fa-pen text-warning me-1"></i>Saisie quartier`;
+          renderDrivers();
+          renderQuartiersGrid();
+        }
+      );
+
+      bindManualSelect(
+        document.getElementById("regQuartier"),
+        document.getElementById("regQuartierManualWrap"),
+        document.getElementById("regQuartierManual")
+      );
+
+      bindManualSelect(
+        document.getElementById("regVehicle"),
+        document.getElementById("regVehicleManualWrap"),
+        document.getElementById("regVehicleManual")
+      );
+
+      bindManualSelect(
+        document.getElementById("regSpecialty"),
+        document.getElementById("regSpecialtyManualWrap"),
+        document.getElementById("regSpecialtyManual")
+      );
+
+      document.getElementById("btnUseGps").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          Swal.fire("GPS non supporté", "Khtar l'quartier dyalk men la liste.", "warning");
+          return;
+        }
+        const btn = document.getElementById("btnUseGps");
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Localisation...</span>`;
+
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            const clientSel = document.getElementById("clientQuartierSelect");
+            if (clientSel) setListboxValueSilent(clientSel, ALL_QUARTIERS_VALUE);
+            document.getElementById("clientQuartierManualWrap").style.display = "none";
+
+            userLocation = {
+              mode: "gps",
+              quartierName: "Ma position GPS",
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude
+            };
+            document.getElementById("gpsStatusBadge").innerHTML =
+              `<i class="fa-solid fa-satellite-dish text-success me-1"></i>GPS Actif`;
+            btn.innerHTML = `<i class="fa-solid fa-location-crosshairs text-warning"></i><span>Position GPS</span>`;
+            renderDrivers();
+            renderQuartiersGrid();
+            Swal.fire({
+              toast: true,
+              position: "top-end",
+              icon: "success",
+              title: "Position GPS détectée !",
+              showConfirmButton: false,
+              timer: 2000
+            });
+          },
+          () => {
+            btn.innerHTML = `<i class="fa-solid fa-location-crosshairs text-warning"></i><span>Position GPS</span>`;
+            Swal.fire("GPS refusé", "Khtar l'quartier dyalk men la liste.", "info");
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+
+      document.getElementById("searchKeyword").addEventListener("input", renderDrivers);
+
+      document.getElementById("filterChips").addEventListener("click", e => {
+        const chip = e.target.closest(".filter-chip");
+        if (!chip) return;
+        document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderDrivers();
+      });
+
+      document.getElementById("driversContainer").addEventListener("click", e => {
+        const bookBtn = e.target.closest(".js-book-btn");
+        if (bookBtn) {
+          openBookingModal(bookBtn.dataset.driverId);
+          return;
+        }
+        const resetFilterBtn = e.target.closest(".js-reset-quartier-filter");
+        if (resetFilterBtn) {
+          resetQuartierFilterToAll();
+        }
+      });
+
+      document.getElementById("quartiersGrid").addEventListener("click", e => {
+        const tile = e.target.closest(".quartier-tile");
+        if (!tile) return;
+        const qName = tile.dataset.quartier;
+        const coords = getQuartierCoords(qName);
+
+        const clientSel = document.getElementById("clientQuartierSelect");
+        setListboxValueSilent(clientSel, qName);
+        document.getElementById("clientQuartierManualWrap").style.display = "none";
+
+        userLocation = {
+          mode: "quartier",
+          quartierName: qName,
+          lat: coords ? coords.lat : null,
+          lng: coords ? coords.lng : null
+        };
+
+        document.getElementById("gpsStatusBadge").innerHTML =
+          `<i class="fa-solid fa-location-dot text-danger me-1"></i>${escapeHTML(qName)}`;
+
+        showView("view-search");
+        renderDrivers();
+        renderQuartiersGrid();
+      });
+
+      document.getElementById("driverRegisterForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const password = document.getElementById("regPassword").value.trim();
+        const passwordConfirm = document.getElementById("regPasswordConfirm").value.trim();
+        const quartier = getSelectOrManualValue(
+          document.getElementById("regQuartier"),
+          document.getElementById("regQuartierManual")
+        );
+        const vehicle = getSelectOrManualValue(
+          document.getElementById("regVehicle"),
+          document.getElementById("regVehicleManual")
+        );
+        const specialty = getSelectOrManualValue(
+          document.getElementById("regSpecialty"),
+          document.getElementById("regSpecialtyManual")
+        );
+        const note = document.getElementById("regNote").value.trim();
+
+        if (!name || !phone || !password || !quartier || !vehicle || !specialty) {
+          Swal.fire("Champs manquants", "3emmer ga3 les informations darouriya.", "warning");
+          return;
+        }
+
+        if (password.length < 4) {
+          Swal.fire("Mot de passe court", "Khtar mot de passe fih 3la l'aqal 4 caractères.", "warning");
+          return;
+        }
+
+        if (password !== passwordConfirm) {
+          Swal.fire("Mot de passe différent", "Les deux mots de passe ma mtabqinch.", "error");
+          return;
+        }
+
+        const alreadyExists = drivers.some(d => normalizeName(d.name) === normalizeName(name));
+        if (alreadyExists) {
+          Swal.fire("Smiya déjà utilisée", "Had smiya déjà m-sajla. Zid l'kniya dyalk.", "warning");
+          return;
+        }
+
+        const newDriver = {
+          id: "drv_" + Date.now(),
+          name,
+          phone,
+          password,
+          quartier,
+          vehicle,
+          specialty,
+          available: true,
+          rating: 5.0,
+          trips: 1,
+          note
+        };
+
+        drivers.unshift(newDriver);
+        saveDriversLocal();
+        pushRemote("addDriver", { driver: newDriver });
+        setAuthenticatedDriverSession(newDriver.id);
+        renderDrivers();
+        renderQuartiersGrid();
+
+        e.target.reset();
+        document.querySelectorAll(".manual-input-wrap").forEach(w => (w.style.display = "none"));
+        ["regQuartier", "regVehicle", "regSpecialty"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.nextElementSibling && el.nextElementSibling.classList.contains("kech-listbox")) {
+            const firstOpt = el.options[0];
+            if (firstOpt) {
+              el.value = firstOpt.value;
+              el.nextElementSibling.querySelector(".kech-listbox-value").textContent = firstOpt.textContent;
+              el.nextElementSibling.querySelectorAll(".kech-listbox-option").forEach(btn => {
+                btn.classList.toggle("selected", btn.getAttribute("data-value") === firstOpt.value);
+              });
+            }
+          }
+        });
+
+        Swal.fire({
+          icon: "success",
+          title: "Mabrouk ! Tsjelti b najah",
+          html: `Identifiant : <strong>${escapeHTML(name)}</strong><br>Mot de passe : <strong>${escapeHTML(password)}</strong>`,
+          confirmButtonColor: "#C84B31"
+        }).then(() => {
+          showView("view-search");
+        });
+      });
+
+      // Toggle Availability (ONLY for authenticated driver)
+      document.getElementById("btnToggleAvail").addEventListener("click", () => {
+        const driver = getAuthenticatedDriver();
+        if (!driver) {
+          Swal.fire("Non connecté", "Dkhel b smiytek o mot de passe dyalk awlan.", "warning");
+          return;
+        }
+        driver.available = !driver.available;
+        saveDriversLocal();
+        pushRemote("updateDriver", { driver });
+        refreshAuthenticatedDriverUI();
+        renderDrivers();
+        renderQuartiersGrid();
+        if (isAdminAuthenticated) renderAdminDrivers();
+
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "success",
+          title: `${driver.name} : ${driver.available ? "Disponible daba" : "Occupé"}`,
+          showConfirmButton: false,
+          timer: 2200
+        });
+      });
+
+      // Update Live Quartier (ONLY for authenticated driver)
+      document.getElementById("btnSaveLiveQuartier").addEventListener("click", () => {
+        const driver = getAuthenticatedDriver();
+        if (!driver) {
+          Swal.fire("Non connecté", "Dkhel b smiytek o mot de passe dyalk awlan.", "warning");
+          return;
+        }
+        const typedQuartier = document.getElementById("liveQuartierInput").value.trim();
+        const pickedQuartier = document.getElementById("liveQuartierSelect").value;
+        const finalQuartier = typedQuartier || pickedQuartier;
+
+        if (!finalQuartier) {
+          Swal.fire("Quartier manquant", "Kteb aw khtar fine kayna blasstek daba.", "warning");
+          return;
+        }
+
+        driver.quartier = finalQuartier;
+        saveDriversLocal();
+        pushRemote("updateDriver", { driver });
+        refreshAuthenticatedDriverUI();
+        renderDrivers();
+        renderQuartiersGrid();
+        if (isAdminAuthenticated) renderAdminDrivers();
+
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: "success",
+          title: `${driver.name} → ${finalQuartier}`,
+          showConfirmButton: false,
+          timer: 2000
+        });
+      });
+
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+          if (targetId === "view-admin") {
+            promptAdminAccess(() => {
+              renderAdminDrivers();
+              renderAdminDemandes();
+              showView("view-admin");
+            });
+          } else {
+            showView(targetId);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
